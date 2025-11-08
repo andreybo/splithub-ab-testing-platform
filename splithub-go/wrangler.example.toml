@@ -1,0 +1,77 @@
+# Example Wrangler configuration file
+# Copy this to wrangler.toml and fill in your values
+
+name = "splithub-api"
+main = "src/index.ts"
+compatibility_date = "2023-09-01"
+
+# KV Namespace for caching
+kv_namespaces = [
+  { binding = "exredis", id = "your-kv-namespace-id" }
+]
+
+# R2 Bucket for logs
+r2_buckets = [
+  { binding = "LOGS_BUCKET", bucket_name = "your-r2-bucket-name" }
+]
+
+# Scheduled tasks
+[triggers]
+# Cron schedule for various tasks
+crons = ["0 * * * *", "*/30 * * * *"]
+# The first cron runs every hour (at minute 0) for cache updates
+# The second cron runs every 30 minutes for:
+#  - Data aggregation
+#  - Test status checks (checks impression limits and stops tests when reached)
+
+# Secrets Management
+# For security, secrets should NEVER be stored in wrangler.toml (even as placeholders)
+# Use wrangler secret put to securely set secrets:
+#
+# Required secrets:
+# wrangler secret put JWT_SECRET
+# wrangler secret put STRIPE_SECRET_KEY
+# wrangler secret put STRIPE_WEBHOOK_SECRET
+#
+# Optional secrets:
+# wrangler secret put OPENAI_API_KEY              # For AI analysis features
+# wrangler secret put GOOGLE_CLIENT_SECRET        # For Google OAuth
+# wrangler secret put CLOUDFLARE_API_TOKEN        # For advanced Cloudflare features
+# wrangler secret put UPSTASH_REDIS_REST_TOKEN    # If using Upstash Redis
+# wrangler secret put AGGREGATION_API_KEY         # Custom security key for aggregation endpoints
+
+[vars]
+# Non-secret configuration variables only
+# These are safe to commit as they don't contain sensitive information
+
+# Stripe Configuration
+STRIPE_PRODUCT_ID = "your-stripe-product-id"  # Public product ID from Stripe
+
+# Redis Configuration (optional - only the URL, not the token)
+UPSTASH_REDIS_REST_URL = "your-upstash-redis-url"
+
+# Cloudflare Configuration
+ACCOUNT_ID = "your-cf-account-id"
+GATEWAY_ID = "your-cf-gateway-id"
+
+# Frontend URL for CORS and redirects
+FRONTEND_URL = "http://localhost:3000"
+
+# Google OAuth Configuration (only non-secret values)
+GOOGLE_CLIENT_ID = "your-google-client-id"
+GOOGLE_REDIRECT_URI = "http://localhost:8787/api/auth/google/callback"
+
+# Authentication Configuration
+AUTH_COOKIE_NAME = "splithub_auth"
+AUTH_COOKIE_DOMAIN = "localhost"
+
+# Development Mode
+DEVELOPMENT_MODE = "true"
+
+# Development Environment
+[env.development]
+# Override variables for development
+
+# Production Environment
+[env.production]
+# Production specific settings can go here

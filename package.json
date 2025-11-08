@@ -1,0 +1,83 @@
+{
+  "name": "splithub-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SplitHub - Open Source A/B Testing Platform built on Cloudflare Workers",
+  "author": "Andrew Bro <https://andrewbro.com>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/andreybo/splithub-ab-testing-platform.git"
+  },
+  "bugs": {
+    "url": "https://github.com/andreybo/splithub-ab-testing-platform/issues"
+  },
+  "homepage": "https://github.com/andreybo/splithub-ab-testing-platform#readme",
+  "keywords": [
+    "ab-testing",
+    "split-testing",
+    "cloudflare-workers",
+    "analytics",
+    "conversion-optimization",
+    "edge-computing",
+    "experimentation"
+  ],
+  "engines": {
+    "node": ">=18.0.0",
+    "pnpm": ">=8.0.0"
+  },
+  "scripts": {
+    "dev": "pnpm -r run dev",
+    "dev:with-studio": "concurrently -n \"UI,API\" -c \"blue,green\" \"pnpm:dev:ui\" \"pnpm --filter splithub-go run dev:with-studio\"",
+    "dev:ui": "pnpm --filter splithub-ui dev",
+    "dev:api": "pnpm --filter splithub-go dev",
+    "dev:drizzle": "pnpm --filter splithub-go studio",
+    "studio": "pnpm --filter splithub-go studio",
+    "dev:old": "pnpm run --parallel --stream dev",
+    "build": "pnpm run --sequential build",
+    "build:ui": "pnpm --filter splithub-ui build",
+    "build:api": "pnpm --filter splithub-go build",
+    "lint": "pnpm run --parallel lint",
+    "lint:ui": "pnpm --filter splithub-ui lint",
+    "lint:api": "pnpm --filter splithub-go lint",
+    "test": "pnpm run --parallel test",
+    "test:ui": "pnpm --filter splithub-ui test",
+    "test:api": "pnpm --filter splithub-go test",
+    "typecheck": "pnpm run typecheck:api",
+    "typecheck:api": "pnpm --filter splithub-go typecheck",
+    "deploy": "pnpm --filter splithub-go deploy",
+    "deploy:api": "pnpm --filter splithub-go deploy",
+    "deploy:ui": "pnpm --filter splithub-ui deploy",
+    "deploy:all": "pnpm deploy:api && pnpm deploy:ui",
+    "clean": "rimraf \"**/node_modules\" \"**/.turbo\" \"**/dist\" \"**/build\"",
+    "clean:dist": "rimraf \"**/dist\" \"**/build\"",
+    "update-deps": "pnpm update -r --latest"
+  },
+  "workspaces": [
+    "splithub-ui",
+    "splithub-go"
+  ],
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "cross-env": "^7.0.3",
+    "husky": "^9.0.7",
+    "lint-staged": "^15.2.0",
+    "prettier": "^3.1.1",
+    "rimraf": "^5.0.5",
+    "wrangler": "^4.24.3"
+  },
+  "husky": {
+    "hooks": {
+      "pre-commit": "lint-staged"
+    }
+  },
+  "lint-staged": {
+    "*.{js,jsx,ts,tsx}": [
+      "prettier --write",
+      "eslint --fix"
+    ],
+    "*.{json,md,yml}": [
+      "prettier --write"
+    ]
+  }
+}

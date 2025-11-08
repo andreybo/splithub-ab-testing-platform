@@ -1,0 +1,160 @@
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@100..800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply font-sans text-gray-800 bg-gray-50;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-bold;
+  }
+
+  a {
+    @apply text-primary-500 hover:text-primary-600 transition-colors;
+  }
+
+  input:disabled {
+    @apply opacity-50 bg-gray-200;
+  }
+}
+
+@layer components {
+  /* React Tabs Styling */
+  .react-tabs .react-tabs__tab-list {
+    @apply border-b-0;
+  }
+
+  .react-tabs .react-tabs__tab {
+    @apply border border-gray-300 rounded px-2 py-1 inline-block text-sm text-gray-600 opacity-50 transition-opacity;
+    border-bottom-style: solid;
+  }
+
+  .react-tabs__tab:focus:after {
+    @apply hidden;
+  }
+
+  .react-tabs .react-tabs__tab--selected {
+    @apply border-primary-500 border-b-primary-500 text-primary-500 opacity-100;
+  }
+
+  .react-tabs li {
+    @apply cursor-pointer;
+  }
+
+  .react-tabs li:hover {
+    @apply opacity-100;
+  }
+
+  .react-tabs ul {
+    @apply flex flex-row gap-2;
+  }
+
+  /* Table Styling */
+  .table-cell {
+    @apply max-w-[200px] whitespace-nowrap overflow-hidden text-ellipsis;
+  }
+
+  .grouped-data-list .grouped-data-item:nth-child(even) {
+    @apply bg-gray-100;
+  }
+
+  /* Drawer Styling */
+  .EZDrawer {
+    @apply relative z-[1000];
+  }
+
+  /* Select Input Styling */
+  .dropdown-container select {
+    @apply appearance-none;
+  }
+
+  /* AI Text Formatting */
+  .aitext ol {
+    @apply list-decimal pl-4 flex flex-col gap-2 font-normal;
+  }
+
+  .aitext ol p {
+    @apply my-2.5;
+  }
+
+  .aitext ul {
+    @apply list-disc pl-4 flex flex-col gap-2 font-normal;
+  }
+
+  .aitext h1, .aitext h2, .aitext h3, .aitext h4, .aitext h5, .aitext h6 {
+    @apply font-bold;
+  }
+
+  /* Utility Classes */
+  .sticky-element {
+    @apply sticky top-0;
+  }
+}
+
+@layer utilities {
+  /* SVG Animation */
+  svg .svg-elem-1 {
+    stroke-dashoffset: 371.1716943159902px;
+    stroke-dasharray: 371.1716943159902px;
+    transition: stroke-dashoffset 1s cubic-bezier(0.47, 0, 0.745, 0.715) 0s;
+  }
+  
+  svg.active .svg-elem-1 {
+    stroke-dashoffset: 0;
+  }
+  
+  svg .svg-elem-2 {
+    stroke-dashoffset: 371.1716943159902px;
+    stroke-dasharray: 371.1716943159902px;
+    transition: stroke-dashoffset 1s cubic-bezier(0.47, 0, 0.745, 0.715) 0.12s;
+  }
+  
+  svg.active .svg-elem-2 {
+    stroke-dashoffset: 0;
+  }
+
+  /* Rotation Animations */
+  @keyframes rotateClockwise {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  
+  @keyframes rotateCounterClockwise {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(-360deg); }
+  }
+  
+  #circle1 {
+    animation: rotateClockwise 1.5s linear infinite;
+    transform-origin: center;
+  }
+  
+  #circle2 {
+    animation: rotateCounterClockwise 1.5s linear infinite;
+    transform-origin: center;
+  }
+
+  /* Background Animation */
+  .background-animate {
+    background-size: 400%;
+    animation: AnimationName 3s ease infinite;
+  }
+  
+  .background-animate:hover {
+    animation: none;
+    @apply bg-gray-950;
+  }
+  
+  @keyframes AnimationName {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+}
+
+a{
+  @apply text-gray-800
+}

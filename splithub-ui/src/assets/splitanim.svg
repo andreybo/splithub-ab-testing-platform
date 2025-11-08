@@ -1,0 +1,18 @@
+<svg id="rotatingSvg" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 196 195" shape-rendering="geometricPrecision" text-rendering="geometricPrecision" width="196" height="195">
+  <style>
+    @keyframes rotate {
+      from {
+        transform: rotate(0deg);
+      }
+      to {
+        transform: rotate(360deg);
+      }
+    }
+    #rotatingSvg {
+      animation: rotate 2s linear infinite;
+      transform-origin: center;
+    }
+  </style>
+  <circle id="endTcoGi0YN2" r="58.7555" transform="matrix(.866025-.5-.248183-.968713 114.950115 97.310607)" fill="none" stroke="#000" stroke-width="15"/>
+  <circle id="endTcoGi0YN3" r="58.7555" transform="matrix(.965926 0.258819 0.509492-.860475 97.754539 78.598019)" fill="none" stroke="#000" stroke-width="15"/>
+</svg>
